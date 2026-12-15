@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="AI-assisted GitHub code review">
+    <title>GitHub Code Reviewer</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-content">
+        <div class="brand">
+          <img id="brand-logo" class="brand-logo" alt="" aria-hidden="true">
+          <div>
+            <p id="organization-name" class="organization-name"></p>
+            <p id="product-name" class="product-name"></p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="ai-badge">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 2l1.35 4.15L17.5 7.5l-4.15 1.35L12 13l-1.35-4.15L6.5 7.5l4.15-1.35L12 2zm6 10l.85 2.65L21.5 15.5l-2.65.85L18 19l-.85-2.65-2.65-.85 2.65-.85L18 12zM6 13l.95 2.55L9.5 16.5l-2.55.95L6 20l-.95-2.55L2.5 16.5l2.55-.95L6 13z"/>
+            </svg>
+            AI-assisted review
+          </span>
+          <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+            </svg>
+            <svg class="theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7 8.5 8.5 0 1 0 20.3 15.2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Code review workspace</p>
+          <h1 id="page-title">Review code with confidence</h1>
+          <p>Submit a public GitHub file for an AI-assisted review focused on what matters.</p>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <section class="card form-card" aria-labelledby="review-form-title">
+          <div class="card-header">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M8.5 5.5H5.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3M7 17l3.5-1 8.9-8.9a2.12 2.12 0 0 0-3-3L7.5 13 7 17z"/>
+              </svg>
+            </div>
+            <div>
+              <h2 id="review-form-title">Submit code for review</h2>
+              <p>Review details will appear here.</p>
+            </div>
+          </div>
+          <form id="review-form" novalidate>
+            <div class="field-group">
+              <label for="file-url">GitHub file link <span aria-hidden="true">*</span></label>
+              <div class="input-shell">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                </svg>
+                <input
+                  id="file-url"
+                  name="fileUrl"
+                  type="url"
+                  inputmode="url"
+                  autocomplete="url"
+                  placeholder="https://github.com/owner/repo/blob/main/src/File.java"
+                  aria-describedby="file-url-hint file-url-error"
+                  required
+                >
+              </div>
+              <p id="file-url-hint" class="field-hint">Public repositories only. GitHub blob and raw links are supported.</p>
+              <p id="file-url-error" class="field-error" role="alert"></p>
+            </div>
+
+            <fieldset class="field-group" id="focus-area-group" aria-describedby="focus-area-error">
+              <legend>Review focus <span aria-hidden="true">*</span></legend>
+              <div class="checkbox-grid">
+                <label class="checkbox-option">
+                  <input type="checkbox" name="focusArea" value="bugs" checked>
+                  <span class="custom-checkbox" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>
+                  </span>
+                  <span>Bugs</span>
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="focusArea" value="security">
+                  <span class="custom-checkbox" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>
+                  </span>
+                  <span>Security</span>
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="focusArea" value="performance">
+                  <span class="custom-checkbox" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>
+                  </span>
+                  <span>Performance</span>
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="focusArea" value="readability">
+                  <span class="custom-checkbox" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>
+                  </span>
+                  <span>Readability</span>
+                </label>
+                <label class="checkbox-option">
+                  <input type="checkbox" name="focusArea" value="best-practices">
+                  <span class="custom-checkbox" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>
+                  </span>
+                  <span>Best practices</span>
+                </label>
+              </div>
+              <p id="focus-area-error" class="field-error" role="alert"></p>
+            </fieldset>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="instructions">Extra instructions <span class="optional">(optional)</span></label>
+                <span id="instruction-count" class="character-count">0 / 500</span>
+              </div>
+              <textarea
+                id="instructions"
+                name="instructions"
+                rows="4"
+                maxlength="500"
+                placeholder="Add any specific areas or context for the review..."
+                aria-describedby="instruction-count"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="button button-primary">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M9 12l2 2 4-5M12 3a9 9 0 1 0 9 9"/>
+                </svg>
+                Review Code
+              </button>
+              <button type="reset" class="button button-secondary">Reset</button>
+            </div>
+          </form>
+          <section class="recent-reviews" aria-labelledby="recent-reviews-title">
+            <div class="recent-heading">
+              <h3 id="recent-reviews-title">Recent reviews</h3>
+              <span>Current session only</span>
+            </div>
+            <p id="recent-empty" class="recent-empty">Completed reviews will appear here.</p>
+            <ol id="recent-list" class="recent-list"></ol>
+          </section>
+        </section>
+
+        <section class="card result-card" aria-labelledby="review-result-title">
+          <div class="card-header">
+            <div class="card-icon result-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 12l2 2 4-5M12 3a9 9 0 1 0 9 9"/>
+              </svg>
+            </div>
+            <div>
+              <h2 id="review-result-title">Review result</h2>
+              <p>Your code review will appear here.</p>
+            </div>
+          </div>
+          <div id="result-content" class="result-content" aria-live="polite">
+            <div class="ready-state" role="status">
+              <div class="ready-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.64 5.64l2.83 2.83m7.06 7.06 2.83 2.83m0-12.72-2.83 2.83m-7.06 7.06-2.83 2.83"/>
+                </svg>
+              </div>
+              <h3>Ready</h3>
+              <p>Submit a GitHub file link to begin your code review.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p>&copy; <span id="copyright-year"></span> <span id="footer-organization"></span></p>
+        <p id="footer-text"></p>
+        <p id="footer-version" class="footer-version"></p>
+      </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
